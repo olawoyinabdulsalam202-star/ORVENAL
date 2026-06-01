@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Blog — Orvenal</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="logo.png" alt="Orvenal" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+      <span class="logo-text-fallback" style="display:none">ORVENAL</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="3" y1="18" x2="21" y2="18" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="team.html">Team</a></li>
+      <li><a href="blog.html" class="active">Blog</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="contact.html" class="nav-cta">Work With Us</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <p class="hero-eyebrow reveal">Thinking Out Loud</p>
+    <h1 class="page-title reveal delay-1">Ideas, updates<br/><em>and open roles</em></h1>
+    <p class="page-subtitle reveal delay-2">We write about what we're learning, what we're building, and who we're looking for.</p>
+  </div>
+</section>
+
+<!-- FILTER TAGS -->
+<section class="blog-filter-section">
+  <div class="container">
+    <div class="blog-filters reveal" id="blogFilters">
+      <button class="filter-btn active" data-tag="all">All Posts</button>
+      <button class="filter-btn" data-tag="strategy">Strategy</button>
+      <button class="filter-btn" data-tag="engineering">Engineering</button>
+      <button class="filter-btn" data-tag="design">Design</button>
+      <button class="filter-btn" data-tag="culture">Culture</button>
+      <button class="filter-btn" data-tag="recruitment">Recruitment</button>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG POSTS -->
+<section class="section-pad">
+  <div class="container">
+    <div class="blog-grid-full" id="blogGrid">
+      <!-- Populated by JS -->
+    </div>
+    <div class="blog-empty" id="blogEmpty" style="display:none">
+      <p>No posts in this category yet. Check back soon.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WRITE FOR US / ADMIN NOTE -->
+<section class="section-pad bg-subtle">
+  <div class="container grid-2 align-center reveal">
+    <div>
+      <p class="section-label">For the Team</p>
+      <h2 class="section-title">Adding new posts</h2>
+      <p>Posts are managed through <code>assets/main.js</code> in the <code>BLOG_POSTS</code> array. Add a new object with title, date, tag, author and content. When the backend is ready, this will connect to a CMS.</p>
+    </div>
+    <div class="code-preview">
+      <pre><code>{
+  id: 5,
+  title: "We're hiring a Backend Engineer",
+  date: "2025-06-01",
+  tag: "recruitment",
+  author: "Orvenal Team",
+  excerpt: "We're looking for...",
+  content: "Full post content here..."
+}</code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter-section section-pad">
+  <div class="container newsletter-inner reveal">
+    <div class="newsletter-text">
+      <p class="section-label">Never Miss a Post</p>
+      <h2>Get new articles<br/>in your inbox</h2>
+      <p class="newsletter-sub">Including job openings, announcements and original writing from the team.</p>
+    </div>
+    <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+      <div class="form-row">
+        <input type="text" placeholder="Your name" name="name" required/>
+        <input type="email" placeholder="Your email address" name="email" required/>
+        <button type="submit" class="btn-primary">Subscribe</button>
+      </div>
+      <p class="form-note">No spam. Unsubscribe any time.</p>
+      <div class="form-success" style="display:none">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M6 10l3 3 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        You're on the list. Talk soon.
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo">
+        <img src="logo.png" alt="Orvenal" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+        <span class="logo-text-fallback" style="display:none">ORVENAL</span>
+      </a>
+      <p>Transforming Knowledge Into Action</p>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="about.html">About</a>
+        <a href="team.html">Team</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="services.html">Technology Strategy</a>
+        <a href="services.html">Product Engineering</a>
+        <a href="services.html">Data &amp; AI</a>
+        <a href="services.html">Growth &amp; Ops</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <span>© 2025 Orvenal. All rights reserved.</span>
+      <span>Built with intention.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- POST MODAL -->
+<div class="post-modal" id="postModal" style="display:none">
+  <div class="post-modal-overlay" onclick="closePost()"></div>
+  <div class="post-modal-inner">
+    <button class="post-modal-close" onclick="closePost()">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <div class="post-modal-content" id="postModalContent"></div>
+  </div>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>
